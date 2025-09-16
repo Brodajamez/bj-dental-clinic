@@ -1,0 +1,441 @@
+.appointment {
+  background: linear-gradient(135deg, var(--neutral-50) 0%, var(--primary-blue-50) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.appointment::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at top right,
+    rgba(37, 99, 235, 0.05) 0%,
+    transparent 50%
+  );
+  z-index: 1;
+}
+
+.appointment .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Appointment Header */
+.appointment-header {
+  text-align: center;
+  margin-bottom: var(--space-5xl);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.appointment-header .section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--medical-white);
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  color: var(--primary-blue-600);
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--primary-blue-100);
+}
+
+.appointment-header h2 {
+  margin-bottom: var(--space-lg);
+  color: var(--neutral-800);
+}
+
+.appointment-header .lead {
+  font-size: var(--text-xl);
+  line-height: 1.7;
+  color: var(--neutral-600);
+}
+
+/* Appointment Content Layout */
+.appointment-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-4xl);
+  align-items: start;
+}
+
+/* Form Container */
+.appointment-form-container {
+  background: var(--medical-white);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-3xl);
+  box-shadow: var(--shadow-xl);
+  border: 1px solid var(--neutral-100);
+  position: relative;
+  overflow: hidden;
+}
+
+.appointment-form-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-primary);
+}
+
+.form-header {
+  margin-bottom: var(--space-2xl);
+  text-align: center;
+}
+
+.form-header h3 {
+  margin-bottom: var(--space-sm);
+  color: var(--neutral-800);
+  font-size: var(--text-2xl);
+}
+
+.form-header p {
+  color: var(--neutral-600);
+  margin: 0;
+}
+
+/* Form Grid */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--neutral-700);
+  margin-bottom: var(--space-sm);
+  font-size: var(--text-sm);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: var(--space-md);
+  border: 2px solid var(--neutral-200);
+  border-radius: var(--radius-lg);
+  font-size: var(--text-base);
+  transition: var(--transition-smooth);
+  background: var(--medical-white);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-blue-400);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--neutral-400);
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Form Actions */
+.form-actions {
+  margin-top: var(--space-2xl);
+  display: flex;
+  gap: var(--space-lg);
+}
+
+.whatsapp-btn {
+  background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+  color: var(--medical-white);
+  flex: 1;
+}
+
+.whatsapp-btn:hover {
+  background: linear-gradient(135deg, #20b954 0%, #0f7269 100%);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+}
+
+.email-btn {
+  flex: 1;
+}
+
+.form-actions .btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Success Messages */
+.success-message {
+  margin-top: var(--space-xl);
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  text-align: center;
+  animation: slideInUp 0.5s ease-out;
+}
+
+.whatsapp-success {
+  background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+  border: 1px solid #25d366;
+}
+
+.email-success {
+  background: linear-gradient(135deg, var(--primary-blue-50) 0%, var(--mint-green-50) 100%);
+  border: 1px solid var(--primary-blue-200);
+}
+
+.success-icon {
+  font-size: var(--text-4xl);
+  margin-bottom: var(--space-md);
+}
+
+.success-message h4 {
+  margin-bottom: var(--space-sm);
+  color: var(--neutral-800);
+}
+
+.success-message p {
+  margin: 0;
+  color: var(--neutral-600);
+}
+
+/* Appointment Sidebar */
+.appointment-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+.sidebar-card {
+  background: var(--medical-white);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--neutral-100);
+  transition: var(--transition-smooth);
+}
+
+.sidebar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.sidebar-card h4 {
+  margin-bottom: var(--space-lg);
+  color: var(--neutral-800);
+  font-size: var(--text-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Contact Info */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.contact-item:last-child {
+  margin-bottom: 0;
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--medical-white);
+  flex-shrink: 0;
+}
+
+.contact-item div:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-label {
+  font-size: var(--text-xs);
+  color: var(--neutral-500);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.contact-value {
+  font-size: var(--text-sm);
+  color: var(--neutral-700);
+  font-weight: 500;
+}
+
+/* Working Hours */
+.hours-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.hours-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid var(--neutral-100);
+}
+
+.hours-item:last-child {
+  border-bottom: none;
+}
+
+.hours-item span:first-child {
+  font-weight: 500;
+  color: var(--neutral-700);
+}
+
+.hours-item span:last-child {
+  font-weight: 600;
+  color: var(--primary-blue-600);
+  font-size: var(--text-sm);
+}
+
+/* Emergency Note */
+.emergency-note {
+  background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+  border: 1px solid #f39c12;
+  text-align: center;
+}
+
+.emergency-icon {
+  font-size: var(--text-3xl);
+  margin-bottom: var(--space-md);
+}
+
+.emergency-note h4 {
+  color: #e67e22;
+  margin-bottom: var(--space-md);
+  justify-content: center;
+}
+
+.emergency-note p {
+  color: #d68910;
+  margin-bottom: var(--space-lg);
+  font-size: var(--text-sm);
+}
+
+.emergency-btn {
+  background: transparent;
+  color: #e67e22;
+  border: 2px solid #e67e22;
+}
+
+.emergency-btn:hover {
+  background: #e67e22;
+  color: var(--medical-white);
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid var(--medical-white);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .appointment-content {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+  
+  .appointment-sidebar {
+    order: -1;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+  }
+}
+
+@media (max-width: 768px) {
+  .appointment-form-container {
+    padding: var(--space-2xl);
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .form-actions .btn {
+    width: 100%;
+  }
+  
+  .sidebar-card {
+    padding: var(--space-lg);
+  }
+  
+  .contact-item {
+    margin-bottom: var(--space-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .appointment-form-container {
+    padding: var(--space-xl);
+  }
+  
+  .appointment-header {
+    margin-bottom: var(--space-3xl);
+  }
+  
+  .success-message {
+    padding: var(--space-lg);
+  }
+}
